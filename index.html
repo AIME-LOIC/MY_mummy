@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Mom!</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Apply the font family */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* --- ANIMATIONS --- */
+
+        /* Custom animation for fading in sections */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .fade-in {
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        /* New animation for gallery items */
+        @keyframes fadeInUpScale {
+            from { opacity: 0; transform: translateY(20px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .fade-in-up-scale {
+            animation: fadeInUpScale 0.8s ease-out forwards;
+            opacity: 0; /* Start as hidden */
+        }
+
+        /* Staggered fade-in for gallery items (only one item now, but keeping the class structure) */
+        .fade-in-up-scale:nth-child(1) { animation-delay: 0.2s; }
+
+        /* New animation for the main title */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        .animate-pulse-slow {
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        /* New animation for the button */
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.5); }
+            60% { opacity: 1; transform: scale(1.1); }
+            80% { transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .animate-bounce-in {
+            animation: bounceIn 1s ease-out 0.8s forwards; /* Added delay */
+            opacity: 0; /* Start hidden */
+        }
+
+        /* Loading Dots Animation */
+        @keyframes dots {
+            0% { content: ""; }
+            33% { content: "."; }
+            66% { content: ".."; }
+            100% { content: "..."; }
+        }
+        .loading-dots::after {
+            content: "";
+            animation: dots 1.5s steps(3, end) infinite;
+        }
+
+    </style>
+</head>
+<body class="bg-gradient-to-br from-rose-50 to-purple-100 min-h-screen">
+
+    <!-- NEW: Loading Curtain Page -->
+    <div id="loading-curtain" class="fixed inset-0 bg-purple-600 flex flex-col justify-center items-center z-[100] transition-opacity duration-1000 ease-out">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-white font-display text-center p-4">
+            Loading the Birthday Website
+        </h1>
+        <p class="text-xl text-purple-200 mt-4 font-inter">
+            for Mom from loic<span class="loading-dots text-4xl leading-none inline-block w-4 text-left"></span>
+        </p>
+    </div>
+
+    <!-- Main Content Container (Starts hidden, will be revealed by JS) -->
+    <div id="main-content" class="opacity-0 transition-opacity duration-1000">
+
+        <!-- Canvas for confetti -->
+        <canvas id="confetti-canvas" class="absolute top-0 left-0 w-full h-full pointer-events-none z-50"></canvas>
+
+        <div class="container mx-auto p-4 md:p-8 max-w-4xl relative z-10">
+            
+            <!-- Header Section -->
+            <header class="text-center p-8 md:p-12 bg-white rounded-xl shadow-lg fade-in" style="animation-delay: 0s;">
+                <h1 class="font-display text-4xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-600 animate-pulse-slow">
+                    <!-- EDIT HERE: Change the name -->
+                    Happy Birthday, Mom!
+                </h1>
+                <p class="text-lg text-gray-600 mt-4">
+                    <!-- EDIT HERE: Change your name -->
+                    With all my love, from your son
+                </p>
+            </header>
+      <section class="mt-8 fade-in" style="animation-delay: 0.4s;">
+                <h2 class="text-3xl font-bold text-center text-gray-800 mb-6 font-display">A Favorite Moment</h2>
+
+                <!-- 
+                    EDIT HERE: Replace the 'src' of the <img> tags with your own photo URL. 
+                    This section is now reduced to only one image.
+                -->
+                <div class="flex justify-center">
+                    <!-- Single Image -->
+                    <div class="bg-white p-4 rounded-xl shadow-xl fade-in-up-scale max-w-sm w-full">
+                        <img src="./mom.jpg" alt="Memory 1" class="w-full h-auto rounded-lg object-cover">
+                        <p class="text-center text-gray-600 text-md font-semibold mt-3">A short, sweet caption for this special picture!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Message Section -->
+            <section class="mt-8 bg-white rounded-xl shadow-lg p-6 md:p-10 text-center fade-in" style="animation-delay: 0.2s;">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">A Special Message Just For You</h2>
+                <p class="text-gray-700 text-base md:text-lg leading-relaxed">
+                    <!-- EDIT HERE: Write your personal message -->
+                    Happy birthday to the most amazing mom in the world! Thank you for your endless love, support, and wisdom. You've always been my biggest inspiration and my best friend. We're so grateful for every moment we get to share with you. We hope you have a day that's as wonderful as you are!
+                </p>
+                <button id="confetti-button" class="mt-6 px-6 py-3 bg-pink-500 hover:bg-pink-600 text-white font-bold rounded-lg shadow-md transition-all duration-300 transform hover:scale-105 animate-bounce-in">
+                    Click for a Surprise! 🎂
+                </button>
+            </section>
+
+            <!-- Photo Gallery Section (Now with only one image) -->
+            
+            
+            <!-- Added a simple space/padding to complete the layout -->
+            <div class="h-12"></div> 
+
+        </div>
+
+    </div> <!-- End of #main-content -->
+
+    <!-- JavaScript for Confetti and Page Reveal -->
+    <script>
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        const button = document.getElementById('confetti-button');
+
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+
+        window.onresize = () => {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+        };
+
+        const confetti = [];
+        const confettiCount = 200;
+        const colors = [
+            '#f472b6', // pink-500
+            '#ec4899', // pink-600
+            '#a855f7', // purple-500
+            '#9333ea', // purple-600
+            '#fef08a', // yellow-200
+        ];
+
+        let animationFrameId = null;
+
+        function initConfetti() {
+            for (let i = 0; i < confettiCount; i++) {
+                confetti.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height - height,
+                    r: Math.random() * 6 + 4, // radius
+                    d: Math.random() * confettiCount, // density
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    tilt: Math.floor(Math.random() * 10) - 10,
+                    tiltAngleIncremental: (Math.random() * 0.07) + .05,
+                    tiltAngle: 0,
+                });
+            }
+        }
+
+        function drawConfetti() {
+            ctx.clearRect(0, 0, width, height);
+            
+            for (let i = 0; i < confetti.length; i++) {
+                const c = confetti[i];
+                ctx.beginPath();
+                ctx.lineWidth = c.r / 1.5;
+                ctx.strokeStyle = c.color;
+                ctx.moveTo(c.x + c.tilt + (c.r / 2), c.y);
+                ctx.lineTo(c.x + c.tilt, c.y + c.tilt + (c.r / 2));
+                ctx.stroke();
+            }
+
+            updateConfetti();
+        }
+
+        function updateConfetti() {
+            let remaining = 0;
+            for (let i = 0; i < confetti.length; i++) {
+                const c = confetti[i];
+                c.tiltAngle += c.tiltAngleIncremental;
+                c.y += (Math.cos(c.d) + 3 + c.r / 2) / 2;
+                c.x += Math.sin(c.tiltAngle) * 2;
+                c.tilt = (Math.sin(c.d) * 15);
+
+                // If confetti is still on screen
+                if (c.y < height) {
+                    remaining++;
+                }
+
+                // Reset confetti that goes off screen
+                if (c.y > height + 20) {
+                    confetti[i] = { ...c, x: Math.random() * width, y: -20 };
+                }
+                if (c.x > width + 20) {
+                    confetti[i] = { ...c, x: -20, y: Math.random() * height };
+                }
+                if (c.x < -20) {
+                    confetti[i] = { ...c, x: width + 20, y: Math.random() * height };
+                }
+            }
+            
+            if (remaining > 0) {
+                animationFrameId = requestAnimationFrame(drawConfetti);
+            } else {
+                stopConfetti();
+            }
+        }
+
+        function startConfetti() {
+            if (animationFrameId) {
+                cancelAnimationFrame(animationFrameId);
+            }
+            confetti.length = 0;
+            initConfetti();
+            animationFrameId = requestAnimationFrame(drawConfetti);
+        }
+
+        function stopConfetti() {
+            if (animationFrameId) {
+                cancelAnimationFrame(animationFrameId);
+                animationFrameId = null;
+            }
+            setTimeout(() => ctx.clearRect(0, 0, width, height), 100); // Clear canvas after a short delay
+        }
+
+        // Trigger confetti on button click
+        button.addEventListener('click', () => {
+            startConfetti();
+            setTimeout(stopConfetti, 5000); // Stop after 5 seconds
+        });
+
+        // NEW: Page loading and reveal logic
+        window.onload = () => {
+            const loadingCurtain = document.getElementById('loading-curtain');
+            const mainContent = document.getElementById('main-content');
+            
+            // Simulate loading delay (2 seconds)
+            setTimeout(() => {
+                
+                // 1. Reveal main content (fade in)
+                mainContent.classList.remove('opacity-0');
+
+                // 2. Hide the curtain (fade out)
+                loadingCurtain.classList.add('opacity-0');
+                
+                // 3. Fully remove the curtain from the flow after the transition finishes (1000ms)
+                setTimeout(() => {
+                    loadingCurtain.style.display = 'none';
+                }, 1000); 
+
+                // 4. Start the confetti surprise immediately after the reveal begins
+                startConfetti();
+                setTimeout(stopConfetti, 5000); // Stop after 5 seconds
+                
+            }, 2000); // 2-second simulated loading time
+        };
+    </script>
+
+</body>
+</html>
